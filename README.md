@@ -20,7 +20,7 @@ npx pstack-kit install --harness claude-code,codex --scope user
 npx pstack-kit install --harness all
 ```
 
-Requires Node 18 or later. Run it from your project folder for a project install, or add `--scope user` to install into your home directory. With no `--harness` in a terminal, it asks.
+Requires Node 18 or later. To install straight from GitHub instead of npm, use `npx github:vankhangfet/k-stack install --harness kiro`. Run it from your project folder for a project install, or add `--scope user` to install into your home directory. With no `--harness` in a terminal, it asks.
 
 | Harness | `--harness` | Project install | User install | Subagents |
 | --- | --- | --- | --- | --- |
@@ -37,6 +37,13 @@ Options: `--scope project|user`, `--dir <path>`, `--dry-run`, `--force`. Uninsta
 The installer never overwrites a file it did not create. It stops and lists the conflicts unless you pass `--force`. Re-running `install` upgrades in place.
 
 Several harnesses also read each other's folders. OpenCode and Copilot read `.claude/skills` and `.agents/skills`, and Kiro and Pi read `.agents/skills`. Install for the harnesses you use and avoid stacking copies of the same skills in folders one harness reads twice.
+
+## Troubleshooting
+
+- **`ETARGET` or `404` right after a new release.** npm takes a few minutes to publish a new version everywhere. Wait, then retry. Run `npm cache clean --force` first if npx keeps the old answer, or use the GitHub command above.
+- **`refusing to overwrite ... file(s) pstack-kit did not install`.** Those files already exist and are not yours to lose. Move them, or pass `--force` to overwrite them.
+- **A harness does not show the skills.** Restart or reload it. Check that the folder in the table above exists in the project or home directory you installed into.
+- **Duplicate skills.** More than one install is visible to the same harness. Uninstall the extra one, as described above.
 
 ## Use
 
@@ -68,7 +75,7 @@ npm test            # installs every harness into a temp folder and checks the r
 node bin/pstack-kit.mjs install --harness kiro --dir /tmp/demo --dry-run
 ```
 
-Layout: `skills/`, `agents/`, `docs/guide/` are upstream content. `adapters/` holds one Markdown file per harness plus `_common.md`. `lib/harnesses.mjs` is the table of install locations. `lib/install.mjs` builds and applies an install plan.
+The GitHub repository is named `k-stack` and the npm package is `pstack-kit`. Layout: `skills/`, `agents/`, `docs/guide/` are upstream content. `adapters/` holds one Markdown file per harness plus `_common.md`. `lib/harnesses.mjs` is the table of install locations. `lib/install.mjs` builds and applies an install plan.
 
 ## Credits and license
 
