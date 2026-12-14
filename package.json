@@ -1,5 +1,5 @@
 {
-  "name": "k-stack",
+  "name": "@khang087/k-stack",
   "version": "0.1.0",
   "description": "pstack skills and subagents for Kiro CLI, Claude Code, Codex, OpenCode, Pi, Cline, and GitHub Copilot. Install with npx.",
   "type": "module",

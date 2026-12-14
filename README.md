@@ -8,16 +8,16 @@ pstack is 60 skills, 2 subagents, and a guide that help an agent write less code
 
 pstack targets Cursor, with a Claude Code adapter. k-stack keeps the upstream skills, agents, and guide unchanged and adds:
 
-- An installer (`npx k-stack`) that copies the skills into each harness's own folder, at project or user scope, and can uninstall cleanly.
+- An installer (`npx @khang087/k-stack`) that copies the skills into each harness's own folder, at project or user scope, and can uninstall cleanly.
 - One adapter per harness (`adapters/`) that maps Cursor tool names, subagent fields, models, paths, and Cursor-only features to that harness.
 - Native agent files per harness: Markdown for Claude Code, OpenCode, Kiro, and Copilot, TOML for Codex, and skills for Pi and Cline.
 
 ## Install
 
 ```sh
-npx k-stack install --harness kiro
-npx k-stack install --harness claude-code,codex --scope user
-npx k-stack install --harness all
+npx @khang087/k-stack install --harness kiro
+npx @khang087/k-stack install --harness claude-code,codex --scope user
+npx @khang087/k-stack install --harness all
 ```
 
 Requires Node 18 or later. Run it from your project folder for a project install, or add `--scope user` to install into your home directory. With no `--harness` in a terminal, it asks.
@@ -32,7 +32,7 @@ Requires Node 18 or later. Run it from your project folder for a project install
 | Cline | `cline` | `.cline/skills` | `~/.cline/skills` | none, agents install as skills |
 | GitHub Copilot | `copilot` | `.github/skills`, `.github/agents` | `~/.copilot/skills`, `~/.copilot/agents` | custom agents |
 
-Options: `--scope project|user`, `--dir <path>`, `--dry-run`, `--force`. Uninstall with `npx k-stack uninstall --harness <id>`. It removes only the files k-stack wrote, which it records in `pstack-docs/.k-stack.json`.
+Options: `--scope project|user`, `--dir <path>`, `--dry-run`, `--force`. Uninstall with `npx @khang087/k-stack uninstall --harness <id>`. It removes only the files k-stack wrote, which it records in `pstack-docs/.k-stack.json`.
 
 The installer never overwrites a file it did not create. It stops and lists the conflicts unless you pass `--force`. Re-running `install` upgrades in place.
 

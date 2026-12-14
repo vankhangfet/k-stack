@@ -8,9 +8,9 @@ import { applyPlan, buildPlan, readPackageVersion, uninstall } from "../lib/inst
 const HELP = `k-stack: pstack skills and agents for Kiro CLI, Claude Code, Codex, OpenCode, Pi, Cline, and GitHub Copilot
 
 Usage
-  npx k-stack install   [--harness <id,...|all>] [--scope project|user] [options]
-  npx k-stack uninstall [--harness <id,...|all>] [--scope project|user] [options]
-  npx k-stack list
+  npx @khang087/k-stack install   [--harness <id,...|all>] [--scope project|user] [options]
+  npx @khang087/k-stack uninstall [--harness <id,...|all>] [--scope project|user] [options]
+  npx @khang087/k-stack list
 
 Harness ids
 ${HARNESS_IDS.map((id) => `  ${id.padEnd(12)} ${HARNESSES[id].label}`).join("\n")}
