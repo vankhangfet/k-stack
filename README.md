@@ -1,23 +1,23 @@
-# k-stack
+# pstack-kit
 
-k-stack is a fork of [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (poteto), extended to run outside Cursor. It supports **Kiro CLI**, **Claude Code**, **Codex**, **OpenCode**, **Pi**, **Cline**, and **GitHub Copilot**, and installs with one `npx` command.
+pstack-kit is a fork of [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (poteto), extended to run outside Cursor. It supports **Kiro CLI**, **Claude Code**, **Codex**, **OpenCode**, **Pi**, **Cline**, and **GitHub Copilot**, and installs with one `npx` command.
 
 pstack is 60 skills, 2 subagents, and a guide that help an agent write less code of higher quality. `/poteto-mode` picks a playbook (bug fix, feature, refactor, perf, shipping, and 17 more), then runs the other skills as each step needs them.
 
-## What k-stack adds to pstack
+## What pstack-kit adds to pstack
 
-pstack targets Cursor, with a Claude Code adapter. k-stack keeps the upstream skills, agents, and guide unchanged and adds:
+pstack targets Cursor, with a Claude Code adapter. pstack-kit keeps the upstream skills, agents, and guide unchanged and adds:
 
-- An installer (`npx @khang087/k-stack`) that copies the skills into each harness's own folder, at project or user scope, and can uninstall cleanly.
+- An installer (`npx pstack-kit`) that copies the skills into each harness's own folder, at project or user scope, and can uninstall cleanly.
 - One adapter per harness (`adapters/`) that maps Cursor tool names, subagent fields, models, paths, and Cursor-only features to that harness.
 - Native agent files per harness: Markdown for Claude Code, OpenCode, Kiro, and Copilot, TOML for Codex, and skills for Pi and Cline.
 
 ## Install
 
 ```sh
-npx @khang087/k-stack install --harness kiro
-npx @khang087/k-stack install --harness claude-code,codex --scope user
-npx @khang087/k-stack install --harness all
+npx pstack-kit install --harness kiro
+npx pstack-kit install --harness claude-code,codex --scope user
+npx pstack-kit install --harness all
 ```
 
 Requires Node 18 or later. Run it from your project folder for a project install, or add `--scope user` to install into your home directory. With no `--harness` in a terminal, it asks.
@@ -32,7 +32,7 @@ Requires Node 18 or later. Run it from your project folder for a project install
 | Cline | `cline` | `.cline/skills` | `~/.cline/skills` | none, agents install as skills |
 | GitHub Copilot | `copilot` | `.github/skills`, `.github/agents` | `~/.copilot/skills`, `~/.copilot/agents` | custom agents |
 
-Options: `--scope project|user`, `--dir <path>`, `--dry-run`, `--force`. Uninstall with `npx @khang087/k-stack uninstall --harness <id>`. It removes only the files k-stack wrote, which it records in `pstack-docs/.k-stack.json`.
+Options: `--scope project|user`, `--dir <path>`, `--dry-run`, `--force`. Uninstall with `npx pstack-kit uninstall --harness <id>`. It removes only the files pstack-kit wrote, which it records in `pstack-docs/.pstack-kit.json`.
 
 The installer never overwrites a file it did not create. It stops and lists the conflicts unless you pass `--force`. Re-running `install` upgrades in place.
 
@@ -65,7 +65,7 @@ Steps that need Cursor-only features (Automations, Bugbot, cloud agents) are ski
 
 ```sh
 npm test            # installs every harness into a temp folder and checks the result
-node bin/k-stack.mjs install --harness kiro --dir /tmp/demo --dry-run
+node bin/pstack-kit.mjs install --harness kiro --dir /tmp/demo --dry-run
 ```
 
 Layout: `skills/`, `agents/`, `docs/guide/` are upstream content. `adapters/` holds one Markdown file per harness plus `_common.md`. `lib/harnesses.mjs` is the table of install locations. `lib/install.mjs` builds and applies an install plan.

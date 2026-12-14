@@ -10,8 +10,8 @@ import { applyPlan, buildPlan, renderAdapter, uninstall } from "../lib/install.m
 import { TERMS } from "../lib/cursor-names.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const BIN = join(ROOT, "bin", "k-stack.mjs");
-const tmp = () => mkdtempSync(join(tmpdir(), "k-stack-"));
+const BIN = join(ROOT, "bin", "pstack-kit.mjs");
+const tmp = () => mkdtempSync(join(tmpdir(), "pstack-kit-"));
 
 function listFiles(dir) {
   if (!existsSync(dir)) return [];
@@ -114,7 +114,7 @@ test("reinstall is idempotent and removes files dropped upstream", () => {
   const plan = buildPlan({ harnessId: "kiro", scope: "project", base });
   applyPlan(plan);
   const stale = join(plan.skillsDir, "tdd", "stale.md");
-  const manifestPath = join(plan.docsDir, ".k-stack.json");
+  const manifestPath = join(plan.docsDir, ".pstack-kit.json");
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
   writeFileSync(stale, "old");
   manifest.files.push(posix.join(".kiro/skills/tdd/stale.md"));

@@ -5,12 +5,12 @@ import { createInterface } from "node:readline/promises";
 import { HARNESSES, HARNESS_IDS, SCOPES } from "../lib/harnesses.mjs";
 import { applyPlan, buildPlan, readPackageVersion, uninstall } from "../lib/install.mjs";
 
-const HELP = `k-stack: pstack skills and agents for Kiro CLI, Claude Code, Codex, OpenCode, Pi, Cline, and GitHub Copilot
+const HELP = `pstack-kit: pstack skills and agents for Kiro CLI, Claude Code, Codex, OpenCode, Pi, Cline, and GitHub Copilot
 
 Usage
-  npx @khang087/k-stack install   [--harness <id,...|all>] [--scope project|user] [options]
-  npx @khang087/k-stack uninstall [--harness <id,...|all>] [--scope project|user] [options]
-  npx @khang087/k-stack list
+  npx pstack-kit install   [--harness <id,...|all>] [--scope project|user] [options]
+  npx pstack-kit uninstall [--harness <id,...|all>] [--scope project|user] [options]
+  npx pstack-kit list
 
 Harness ids
 ${HARNESS_IDS.map((id) => `  ${id.padEnd(12)} ${HARNESSES[id].label}`).join("\n")}
@@ -21,7 +21,7 @@ Options
                   "user" installs into your home directory.
   --dir <path>    Project directory for --scope project. Default: current directory.
   --dry-run       Print what would change and write nothing.
-  --force         Overwrite files that k-stack did not install.
+  --force         Overwrite files that pstack-kit did not install.
   --version, -v   Print the version.
   --help, -h      Print this help.
 `;
@@ -108,6 +108,6 @@ async function main() {
 }
 
 main().catch((error) => {
-  console.error(`k-stack: ${error.message}`);
+  console.error(`pstack-kit: ${error.message}`);
   process.exitCode = 2;
 });

@@ -1,9 +1,9 @@
 {
-  "name": "@khang087/k-stack",
+  "name": "pstack-kit",
   "version": "0.1.0",
   "description": "pstack skills and subagents for Kiro CLI, Claude Code, Codex, OpenCode, Pi, Cline, and GitHub Copilot. Install with npx.",
   "type": "module",
-  "bin": { "k-stack": "bin/k-stack.mjs" },
+  "bin": { "pstack-kit": "bin/pstack-kit.mjs" },
   "files": ["bin", "lib", "adapters", "skills", "agents", "docs/guide", "README.md", "LICENSE", "NOTICE.md"],
   "scripts": {
     "test": "node --test test/*.test.mjs"
