@@ -1,0 +1,15 @@
+{
+  "name": "k-stack",
+  "version": "0.1.0",
+  "description": "pstack skills and subagents for Kiro CLI, Claude Code, Codex, OpenCode, Pi, Cline, and GitHub Copilot. Install with npx.",
+  "type": "module",
+  "bin": { "k-stack": "bin/k-stack.mjs" },
+  "files": ["bin", "lib", "adapters", "skills", "agents", "docs/guide", "README.md", "LICENSE", "NOTICE.md"],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": { "node": ">=18" },
+  "repository": { "type": "git", "url": "git+https://github.com/vankhangfet/k-stack.git" },
+  "keywords": ["pstack", "agent-skills", "kiro", "claude-code", "codex", "opencode", "pi", "cline", "copilot", "ai-agents"],
+  "license": "MIT"
+}
