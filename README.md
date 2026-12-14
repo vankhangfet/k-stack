@@ -1,8 +1,16 @@
 # k-stack
 
-[pstack](https://github.com/cursor/plugins/tree/main/pstack) (poteto's rigorous-engineering skills) for Kiro CLI, Claude Code, Codex, OpenCode, Pi, Cline, and GitHub Copilot.
+k-stack is a fork of [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (poteto), extended to run outside Cursor. It supports **Kiro CLI**, **Claude Code**, **Codex**, **OpenCode**, **Pi**, **Cline**, and **GitHub Copilot**, and installs with one `npx` command.
 
-pstack is 60 skills, 2 subagents, and a guide. It helps an agent write less code of higher quality: `/poteto-mode` picks a playbook (bug fix, feature, refactor, perf, shipping, and 17 more), then runs the other skills as each step needs them. The upstream project is Cursor-first. k-stack installs the same files into each harness's skill folder and adds a short adapter that maps Cursor tool names to that harness.
+pstack is 60 skills, 2 subagents, and a guide that help an agent write less code of higher quality. `/poteto-mode` picks a playbook (bug fix, feature, refactor, perf, shipping, and 17 more), then runs the other skills as each step needs them.
+
+## What k-stack adds to pstack
+
+pstack targets Cursor, with a Claude Code adapter. k-stack keeps the upstream skills, agents, and guide unchanged and adds:
+
+- An installer (`npx k-stack`) that copies the skills into each harness's own folder, at project or user scope, and can uninstall cleanly.
+- One adapter per harness (`adapters/`) that maps Cursor tool names, subagent fields, models, paths, and Cursor-only features to that harness.
+- Native agent files per harness: Markdown for Claude Code, OpenCode, Kiro, and Copilot, TOML for Codex, and skills for Pi and Cline.
 
 ## Install
 
